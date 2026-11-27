@@ -1,36 +1,28 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
- 
-int main (){
-    int n;
-    cin >> n;
-    unordered_map<string, int> teamGoal;
-    for (int i = 0; i < n; i++)
-    {
-        string inputTeam;
-        cin >> inputTeam;
-        if(teamGoal[inputTeam] == 0){
-            teamGoal[inputTeam] = 1;
+
+int main() {
+    string s;
+    cin >> s;
+    int tar = 0;
+    char w = s[0];
+    
+    for (int i = 0; i < s.size(); i++){
+         if(tar == 7){
+                break;
+            }
+        if(s[i] == w){
+            tar++;
         }else{
-            teamGoal[inputTeam]++;
-        }
-        
-    }
-    string resStr = "null";
-    int resInt = 0;
-    for (auto &&i : teamGoal)
-    {
-        // cout << i.first << " is: " << i.second << "\n";
-if(resStr == "null" && resInt ==0){
-    resStr = i.first;
-    resInt = i.second;
-}
-     
-        if(resInt < i.second){
-            resStr = i.first;
-            resInt = i.second;
+            w = s[i];
+            tar = 1;
         }
     }
-    cout << resStr;
+    if(tar == 7){
+        cout << "YES" << endl;
+    }else{
+        cout << "NO" << endl;
+    }
+
     return 0;
 }
